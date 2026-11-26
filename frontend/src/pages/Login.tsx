@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 import {
   Mail,
   Lock,
@@ -22,6 +27,7 @@ export default function Login({ state }: { state: string }) {
   const { login, register } = useApp();
 
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -36,7 +42,10 @@ export default function Login({ state }: { state: string }) {
     }
 
     if (result.success) {
-      const redirect = searchParams.get("redirect") || "/dashboard";
+      const from = location.state?.from;
+      const redirect = from?.pathname
+        ? `${from.pathname}${from.search || ""}${from.hash || ""}`
+        : searchParams.get("redirect") || "/dashboard";
       navigate(redirect);
     } else {
       toast.error(result.message || "Login failed");

@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useApp } from "../../context/AppContext";
 
 const cardBase =
   "rk-float absolute rounded-2xl border border-border bg-card/90 px-4 py-3 text-left shadow-lg shadow-black/20 backdrop-blur-md";
@@ -147,9 +148,15 @@ function MobileStatsStrip() {
 export default function Hero() {
   const [url, setUrl] = useState("");
   const navigate = useNavigate();
+  const { user } = useApp();
 
   const handleQuickAnalyze = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) {
+      navigate("/analyze");
+      return;
+    }
+
     const trimmed = url.trim();
     if (!trimmed) return;
     navigate(`/analyze?url=${encodeURIComponent(trimmed)}`);
@@ -197,6 +204,7 @@ export default function Hero() {
             <input
               type="text"
               id="hero-url-input"
+              required={Boolean(user)}
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="example.com"
