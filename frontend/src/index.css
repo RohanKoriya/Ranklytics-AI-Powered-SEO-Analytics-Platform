@@ -296,3 +296,71 @@ button {
     transform: translateX(600%) rotate(18deg);
   }
 }
+
+/* Hero: floating stat cards. Fade in once, then drift gently. */
+@keyframes rk-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes rk-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.rk-float {
+  animation:
+    rk-fade 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--in, 0s) both,
+    rk-float 6s ease-in-out calc(var(--in, 0s) + 0.7s) infinite;
+}
+
+/* Hero: mini score ring draws in once (circumference of r=26 is ~163.4) */
+@keyframes rk-gauge {
+  from {
+    stroke-dashoffset: 163.4;
+  }
+}
+.rk-gauge {
+  stroke-dasharray: 163.4;
+  animation: rk-gauge 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both;
+}
+
+/* Features stage: bars grow in, content swaps on selection */
+@keyframes rk-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.rk-grow {
+  transform-origin: left;
+  animation: rk-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)
+    calc(0.1s + var(--i, 0) * 0.08s) both;
+}
+
+@keyframes rk-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rk-swap {
+  animation: rk-swap 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-float,
+  .rk-gauge,
+  .rk-grow,
+  .rk-swap {
+    animation: none;
+  }
+}
