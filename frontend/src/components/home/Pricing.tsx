@@ -3,47 +3,42 @@ import { CheckIcon } from "lucide-react";
 
 export default function Pricing() {
   return (
-    <section className="relative py-24 md:py-32">
+    <section className="relative py-20 md:py-24">
       <div
         className="absolute inset-x-0 top-0 h-px bg-border"
         aria-hidden="true"
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
         {/* Section header */}
-        <div className="text-center mb-14">
-          <p className="text-xs font-medium uppercase tracking-widest text-primary mb-3">
-            Pricing
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-foreground mb-4">
-            Simple, transparent <span className="gradient-text">pricing</span>
+        <div className="mb-10 text-center">
+          <h2 className="dm-serif mb-3 text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
+            Simple, transparent pricing
           </h2>
-          <p className="text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Start free. Upgrade when your team needs more.
           </p>
         </div>
 
-        {/* Plans grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-2xl mx-auto">
+        {/* Plans: equal weight, Free is the one you can use today */}
+        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-4 md:grid-cols-2">
           {/* Free plan */}
-          <article className="bg-card border border-border rounded-2xl p-8 flex flex-col">
-            <div className="mb-6">
-              <h3 className="text-base font-semibold text-foreground mb-1">
-                Free
-              </h3>
-              <p className="text-xs text-muted-foreground mb-5">
-                For individuals exploring SEO.
-              </p>
-              <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-bold text-foreground tracking-tight">
-                  $0
-                </span>
-                <span className="text-sm text-muted-foreground">/month</span>
-              </div>
+          <article className="flex flex-col rounded-2xl border border-border bg-card p-7">
+            <h3 className="mb-1 text-base font-semibold text-foreground">
+              Free
+            </h3>
+            <p className="mb-5 text-xs text-muted-foreground">
+              For individuals exploring SEO.
+            </p>
+            <div className="mb-6 flex items-baseline gap-1">
+              <span className="text-3xl font-semibold tracking-tight text-foreground">
+                $0
+              </span>
+              <span className="text-sm text-muted-foreground">/month</span>
             </div>
 
             <ul
-              className="space-y-3 mb-8 flex-1"
+              className="mb-7 flex-1 space-y-2.5 border-t border-border pt-6"
               aria-label="Free plan features"
             >
               {[
@@ -55,11 +50,11 @@ export default function Pricing() {
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm text-muted-foreground"
+                  className="flex items-center gap-2.5 text-sm text-muted-foreground"
                 >
                   <CheckIcon
                     size={14}
-                    className="text-primary shrink-0 mt-0.5"
+                    className="shrink-0 text-primary"
                     aria-hidden="true"
                   />
                   {item}
@@ -69,44 +64,33 @@ export default function Pricing() {
 
             <Link
               to="/register"
-              className="block w-full py-2.5 rounded-lg border border-border bg-muted/50 text-foreground text-sm font-medium text-center hover:bg-muted transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 outline-none"
+              className="block w-full rounded-lg bg-primary py-2.5 text-center text-sm font-medium outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              style={{ color: "var(--background)" }}
             >
               Get started free
             </Link>
           </article>
 
-          {/* Pro plan */}
+          {/* Pro plan: not available yet, so it's quiet and clearly inactive */}
           <article
-            className="relative bg-card border-2 border-primary/50 rounded-2xl p-8 flex flex-col"
-            aria-label="Pro plan — most popular"
+            className="flex flex-col rounded-2xl border border-dashed border-border bg-card/40 p-7"
+            aria-label="Pro plan — coming soon"
           >
-            {/* Popular badge */}
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-              <span
-                className="inline-flex items-center px-3 py-1 rounded-full bg-primary text-[11px] font-semibold tracking-wide"
-                style={{ color: "var(--background)" }}
-              >
-                Most popular
+            <h3 className="mb-1 text-base font-semibold text-foreground/80">
+              Pro
+            </h3>
+            <p className="mb-5 text-xs text-muted-foreground">
+              For professionals who need it all.
+            </p>
+            <div className="mb-6 flex items-baseline gap-1">
+              <span className="text-3xl font-semibold tracking-tight text-foreground/80">
+                $19
               </span>
-            </div>
-
-            <div className="mb-6 mt-1">
-              <h3 className="text-base font-semibold text-foreground mb-1">
-                Pro
-              </h3>
-              <p className="text-xs text-muted-foreground mb-5">
-                For professionals who need it all.
-              </p>
-              <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-bold text-primary tracking-tight">
-                  $19
-                </span>
-                <span className="text-sm text-muted-foreground">/month</span>
-              </div>
+              <span className="text-sm text-muted-foreground">/month</span>
             </div>
 
             <ul
-              className="space-y-3 mb-8 flex-1"
+              className="mb-7 flex-1 space-y-2.5 border-t border-border pt-6"
               aria-label="Pro plan features"
             >
               {[
@@ -119,11 +103,11 @@ export default function Pricing() {
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm text-muted-foreground"
+                  className="flex items-center gap-2.5 text-sm text-muted-foreground/80"
                 >
                   <CheckIcon
                     size={14}
-                    className="text-primary shrink-0 mt-0.5"
+                    className="shrink-0 text-muted-foreground/60"
                     aria-hidden="true"
                   />
                   {item}
@@ -132,14 +116,14 @@ export default function Pricing() {
             </ul>
 
             <button
-              className="w-full py-2.5 rounded-lg bg-primary text-sm font-medium hover:opacity-90 active:scale-[0.99] transition-all focus-visible:ring-2 focus-visible:ring-primary/40 outline-none"
-              style={{ color: "var(--background)" }}
+              disabled
+              className="w-full cursor-not-allowed rounded-lg border border-border bg-muted/50 py-2.5 text-sm font-medium text-muted-foreground"
             >
               Upgrade to Pro
             </button>
 
             {/* Coming soon note — preserving original "not working future feature" intent */}
-            <p className="mt-3 text-center text-[11px] text-muted-foreground/60">
+            <p className="mt-3 text-center text-[11px] text-muted-foreground/70">
               Payments coming soon
             </p>
           </article>
